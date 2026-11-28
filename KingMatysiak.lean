@@ -4,4 +4,7 @@ import KingMatysiak.Subspace
 import KingMatysiak.Main
 import KingMatysiak.BasePoint
 import KingMatysiak.RegularPoint
+import KingMatysiak.RealCore
+import KingMatysiak.RowCore
+import KingMatysiak.Unique
 import KingMatysiak.Theorem

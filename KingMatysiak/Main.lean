@@ -27,8 +27,9 @@ def InM00 (N : Op) : Prop := N.IsHermitian ∧ traceA N = 0 ∧ traceB N = 0
 /-- The space `𝒟₀₀`: the dd-matrices of `ℳ₀₀`. -/
 def InD00 (H : Op) : Prop := InM00 H ∧ IsDD H
 
-/-- A monomial matrix: one nonzero entry in each row, placed by a permutation. -/
-def IsMonomial (U : M3) : Prop := ∃ σ : Equiv.Perm (Fin 3), ∀ i j, j ≠ σ i → U i j = 0
+/-- Each row has at most one nonzero entry. For a unitary matrix this says it is monomial: one
+nonzero entry in each row and each column. -/
+def IsMonomial (U : M3) : Prop := ∀ i j k, j ≠ k → U i j * U i k = 0
 
 /-- The derivative of `(U, V, H) ↦ lu U V H` at `(1, 1, H₀)` maps onto `ℳ₀₀`. Tangent vectors are
 `(X, Y, K)` with `X` and `Y` skew-Hermitian and `K` in `𝒟₀₀`. -/
